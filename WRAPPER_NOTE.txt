@@ -1,0 +1,5 @@
+This repo includes gradle wrapper scripts and properties but NOT gradle-wrapper.jar.
+Generate it once (requires Gradle installed):
+  gradle wrapper
+Then use:
+  ./gradlew bootRun

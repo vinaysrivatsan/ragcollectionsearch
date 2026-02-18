@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+    accept-count: 200
+
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ragdb
+    username: rag
+    password: rag
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/init.sql
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+rag:
+  ollamaBaseUrl: http://localhost:11434
+  embedModel: nomic-embed-text
+  chatModel:  gemma3:4b
+  topK: 4
+  maxContextChars: 6000
+
+

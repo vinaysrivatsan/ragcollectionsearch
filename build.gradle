@@ -1,0 +1,36 @@
+plugins {
+  id 'java'
+  id 'org.springframework.boot' version '3.3.2'
+  id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(17)
+  }
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'org.springframework.boot:spring-boot-starter-web'
+  implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+  implementation 'org.postgresql:postgresql:42.7.3'
+
+  // DOCX ingestion
+  implementation 'org.apache.poi:poi-ooxml:5.3.0'
+
+  // WebClient for Ollama
+  implementation 'org.springframework.boot:spring-boot-starter-webflux'
+
+  testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+  useJUnitPlatform()
+}
